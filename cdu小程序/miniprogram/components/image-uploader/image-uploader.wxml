@@ -1,0 +1,26 @@
+<!--components/image-uploader/image-uploader.wxml — 图片上传组件 -->
+<view class="uploader-container">
+  <view class="image-grid">
+    <!-- 已选图片预览 -->
+    <view class="image-item" wx:for="{{tempImages}}" wx:key="index">
+      <image class="preview-img" src="{{item}}" mode="aspectFill"
+             bindtap="previewImage" data-index="{{index}}"></image>
+      <view class="remove-btn" catchtap="removeImage" data-index="{{index}}">
+        <view class="remove-icon"></view>
+      </view>
+      <view class="upload-status" wx:if="{{uploading && index >= uploadedCount}}">
+        <view class="upload-spinner"></view>
+        <text class="upload-text">上传中</text>
+      </view>
+    </view>
+
+    <!-- 添加按钮 -->
+    <view class="add-btn" wx:if="{{tempImages.length < maxCount}}" bindtap="chooseImages">
+      <view class="add-icon-area">
+        <view class="add-icon-h"></view>
+        <view class="add-icon-v"></view>
+      </view>
+      <text class="add-text">{{tempImages.length}}/{{maxCount}}</text>
+    </view>
+  </view>
+</view>

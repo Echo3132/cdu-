@@ -1,0 +1,185 @@
+/* pages/campus/campus.wxss */
+
+.page-container {
+  padding: 0 32rpx;
+  min-height: 100vh;
+  background: var(--cdu-cream);
+}
+
+.page-header {
+  padding: 40rpx 0 32rpx;
+  position: relative;
+}
+
+.header-decor {
+  position: absolute;
+  top: 20rpx;
+  right: 0;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(230, 126, 34, 0.08);
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: var(--cdu-brown);
+  letter-spacing: 4rpx;
+  display: block;
+}
+
+.header-subtitle {
+  font-size: 20rpx;
+  color: var(--cdu-gray);
+  letter-spacing: 4rpx;
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* 分类标签栏 */
+.category-bar {
+  white-space: nowrap;
+  margin-bottom: 32rpx;
+  padding: 4rpx 0;
+}
+
+.cat-item {
+  display: inline-block;
+  padding: 14rpx 36rpx;
+  margin-right: 16rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--cdu-brown-light);
+  background: var(--cdu-white);
+  border: 2rpx solid var(--cdu-gray-border);
+  transition: all 0.2s ease;
+}
+
+.cat-active {
+  background: var(--cdu-red);
+  color: var(--cdu-white);
+  border-color: var(--cdu-red);
+}
+
+/* 图片网格 */
+.scene-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.scene-card {
+  width: 48%;
+  margin-bottom: 28rpx;
+  background: var(--cdu-white);
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+/* CSS 建筑场景 */
+.scene-visual {
+  width: 100%;
+  height: 280rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.scene-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.scene-building {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sb-roof {
+  width: 0;
+  height: 0;
+  border-left: 60rpx solid transparent;
+  border-right: 60rpx solid transparent;
+  border-bottom: 24rpx solid rgba(61, 40, 23, 0.4);
+}
+
+.sb-body {
+  width: 100rpx;
+  height: 80rpx;
+  background: rgba(61, 40, 23, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12rpx;
+  padding: 12rpx 0;
+}
+
+.sb-win-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.sb-win {
+  width: 16rpx;
+  height: 20rpx;
+  background: rgba(253, 246, 227, 0.5);
+  border-radius: 3rpx;
+}
+
+.scene-ground {
+  width: 100%;
+  height: 6rpx;
+  background: rgba(61, 40, 23, 0.3);
+  margin-top: 4rpx;
+}
+
+.scene-label {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20rpx;
+  padding: 6rpx 16rpx;
+  backdrop-filter: blur(4rpx);
+}
+
+.sl-text {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--cdu-white);
+}
+
+/* 场景信息 */
+.scene-info {
+  padding: 20rpx;
+}
+
+.scene-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--cdu-brown);
+  display: block;
+}
+
+.scene-desc {
+  font-size: 22rpx;
+  color: var(--cdu-gray);
+  margin-top: 6rpx;
+  display: block;
+  line-height: 1.5;
+}
+
+.bottom-spacer {
+  height: 32rpx;
+}

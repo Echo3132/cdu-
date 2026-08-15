@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "开学必备",
+  "usingComponents": {
+    "disclaimer": "/components/disclaimer/disclaimer"
+  }
+}

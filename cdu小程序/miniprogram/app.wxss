@@ -1,0 +1,258 @@
+/* ============================================
+   app.wxss — 成都大学互动小程序全局样式
+   设计方向: Editorial/Magazine 校园杂志风
+   ============================================ */
+
+/* CSS 设计变量 */
+page {
+  /* 主色系 */
+  --cdu-red: #C0392B;
+  --cdu-red-light: #E74C3C;
+  --cdu-orange: #E67E22;
+  --cdu-orange-light: #F39C12;
+  --cdu-gold: #D4AC0D;
+
+  /* 中性色 */
+  --cdu-cream: #FDF6E3;
+  --cdu-cream-dark: #F5EDD0;
+  --cdu-brown: #3D2817;
+  --cdu-brown-light: #6B4F3A;
+  --cdu-gray: #999999;
+  --cdu-gray-light: #F0EBE5;
+  --cdu-gray-border: #E8E0D5;
+  --cdu-white: #FFFFFF;
+
+  /* 功能色 */
+  --cdu-success: #27AE60;
+  --cdu-warning: #E67E22;
+  --cdu-danger: #C0392B;
+
+  /* 字号 */
+  --fs-display: 56rpx;
+  --fs-title: 40rpx;
+  --fs-subtitle: 32rpx;
+  --fs-body: 28rpx;
+  --fs-caption: 24rpx;
+  --fs-small: 22rpx;
+
+  /* 间距 */
+  --sp-xs: 8rpx;
+  --sp-sm: 16rpx;
+  --sp-md: 24rpx;
+  --sp-lg: 32rpx;
+  --sp-xl: 48rpx;
+  --sp-2xl: 64rpx;
+
+  /* 圆角 */
+  --r-sm: 8rpx;
+  --r-md: 16rpx;
+  --r-lg: 24rpx;
+  --r-xl: 32rpx;
+
+  /* 阴影 */
+  --shadow-card: 0 4rpx 20rpx rgba(61, 40, 23, 0.08);
+  --shadow-float: 0 8rpx 30rpx rgba(61, 40, 23, 0.12);
+
+  background: var(--cdu-cream);
+  color: var(--cdu-brown);
+  font-family: 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== 通用工具类 ========== */
+
+/* 页面容器 */
+.container {
+  padding: 0 var(--sp-lg);
+  min-height: 100vh;
+}
+
+/* 卡片 */
+.card {
+  background: var(--cdu-white);
+  border-radius: var(--r-lg);
+  padding: var(--sp-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* 标题层次 */
+.title-display {
+  font-size: var(--fs-display);
+  font-weight: 800;
+  letter-spacing: 4rpx;
+  color: var(--cdu-brown);
+  line-height: 1.2;
+}
+
+.title-section {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  color: var(--cdu-brown);
+  letter-spacing: 2rpx;
+}
+
+.title-sub {
+  font-size: var(--fs-subtitle);
+  font-weight: 600;
+  color: var(--cdu-brown);
+}
+
+.text-body {
+  font-size: var(--fs-body);
+  color: var(--cdu-brown-light);
+  line-height: 1.7;
+}
+
+.text-caption {
+  font-size: var(--fs-caption);
+  color: var(--cdu-gray);
+}
+
+/* 装饰线 */
+.divider-cdu {
+  width: 60rpx;
+  height: 6rpx;
+  background: var(--cdu-red);
+  border-radius: 3rpx;
+  margin: var(--sp-sm) 0;
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.tag-red {
+  background: rgba(192, 57, 43, 0.1);
+  color: var(--cdu-red);
+}
+
+.tag-orange {
+  background: rgba(230, 126, 34, 0.1);
+  color: var(--cdu-orange);
+}
+
+.tag-gold {
+  background: rgba(212, 172, 13, 0.1);
+  color: var(--cdu-gold);
+}
+
+/* 按钮 */
+.btn-primary {
+  background: var(--cdu-red);
+  color: var(--cdu-white);
+  border-radius: var(--r-lg);
+  padding: 20rpx 48rpx;
+  font-size: var(--fs-subtitle);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.btn-outline {
+  border: 2rpx solid var(--cdu-red);
+  color: var(--cdu-red);
+  border-radius: var(--r-lg);
+  padding: 18rpx 46rpx;
+  font-size: var(--fs-subtitle);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* 步骤条 */
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: var(--sp-lg);
+}
+
+.step-number {
+  flex-shrink: 0;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--cdu-red);
+  color: var(--cdu-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-subtitle);
+  font-weight: 700;
+  margin-right: var(--sp-md);
+}
+
+.step-line {
+  width: 2rpx;
+  height: 48rpx;
+  background: var(--cdu-gray-border);
+  margin-left: 27rpx;
+  margin-top: var(--sp-xs);
+}
+
+/* 提示框 */
+.alert {
+  border-radius: var(--r-md);
+  padding: var(--sp-md) var(--sp-lg);
+  font-size: var(--fs-body);
+}
+
+.alert-warning {
+  background: rgba(230, 126, 34, 0.08);
+  border-left: 6rpx solid var(--cdu-orange);
+  color: var(--cdu-brown);
+}
+
+.alert-danger {
+  background: rgba(192, 57, 43, 0.08);
+  border-left: 6rpx solid var(--cdu-red);
+  color: var(--cdu-brown);
+}
+
+.alert-info {
+  background: rgba(212, 172, 13, 0.08);
+  border-left: 6rpx solid var(--cdu-gold);
+  color: var(--cdu-brown);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--sp-2xl) 0;
+}
+
+.empty-state-text {
+  font-size: var(--fs-caption);
+  color: var(--cdu-gray);
+  margin-top: var(--sp-md);
+}
+
+/* 加载状态 */
+.loading-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--sp-lg) 0;
+}
+
+.loading-dots text {
+  font-size: var(--fs-caption);
+  color: var(--cdu-gray);
+}
+
+/* 页面通用动画 */
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "转专业指南",
+  "usingComponents": {
+    "disclaimer": "/components/disclaimer/disclaimer"
+  }
+}

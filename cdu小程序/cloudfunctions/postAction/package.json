@@ -1,0 +1,9 @@
+{
+  "name": "postAction",
+  "version": "1.0.0",
+  "description": "帖子互动统一入口：点赞、评论、浏览计数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

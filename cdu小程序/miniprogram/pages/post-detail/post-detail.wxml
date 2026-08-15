@@ -1,0 +1,83 @@
+<!--pages/post-detail/post-detail.wxml — 帖子详情 -->
+<view class="detail-page" wx:if="{{post}}">
+
+  <!-- 帖子内容区 -->
+  <view class="post-content-area">
+    <view class="post-tag-row">
+      <text class="post-tag tag-{{post.category}}">{{categoryLabel}}</text>
+      <text class="post-time">{{timeText}}</text>
+    </view>
+
+    <text class="post-title">{{post.title}}</text>
+
+    <view class="post-content-text">{{post.content}}</view>
+
+    <!-- 帖子图片 -->
+    <view class="post-images" wx:if="{{imageUrls.length > 0}}">
+      <image class="post-image" wx:for="{{imageUrls}}" wx:key="*this"
+             src="{{item}}" mode="widthFix" lazy-load="true"
+             bindtap="previewImage" data-index="{{index}}"></image>
+    </view>
+
+    <!-- 浏览量 -->
+    <view class="post-meta">
+      <text class="meta-text">{{viewCount}} 次浏览</text>
+    </view>
+  </view>
+
+  <!-- 点赞区 -->
+  <view class="like-area">
+    <view class="like-btn {{isLiked ? 'liked' : ''}}" bindtap="onLikeClick">
+      <view class="like-icon"></view>
+      <text class="like-count">{{likeCount}}</text>
+    </view>
+  </view>
+
+  <!-- 评论区 -->
+  <view class="comment-section">
+    <view class="comment-header">
+      <text class="comment-section-title">评论</text>
+      <text class="comment-count">{{commentCount}} 条</text>
+    </view>
+
+    <!-- 评论列表 -->
+    <view class="comment-list" wx:if="{{comments.length > 0}}">
+      <comment-item wx:for="{{comments}}" wx:key="_id"
+                    comment="{{item}}"></comment-item>
+    </view>
+
+    <!-- 空评论 -->
+    <view class="empty-comment" wx:if="{{comments.length === 0}}">
+      <text class="empty-comment-text">还没有评论，来抢沙发吧</text>
+    </view>
+
+    <!-- 加载更多评论 -->
+    <view class="load-more" wx:if="{{commentHasMore}}" bindtap="loadMoreComments">
+      <text class="load-more-text">加载更多评论</text>
+    </view>
+  </view>
+
+  <view class="bottom-spacer"></view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-page" wx:if="{{!post}}">
+  <view class="loading-dots">
+    <text>加载中...</text>
+  </view>
+</view>
+
+<!-- 底部评论输入栏 -->
+<view class="comment-bar" wx:if="{{post}}">
+  <input class="comment-input"
+         placeholder="写下你的评论..."
+         value="{{inputValue}}"
+         bindinput="onCommentInput"
+         confirm-type="send"
+         bindconfirm="onSubmitComment"
+         placeholder-class="comment-placeholder"
+  />
+  <view class="comment-send {{inputValue ? 'send-active' : ''}}" bindtap="onSubmitComment">
+    <text class="send-text">发送</text>
+  </view>
+</view>

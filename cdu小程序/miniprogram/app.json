@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/transfer/transfer",
+    "pages/grad-policy/grad-policy",
+    "pages/campus/campus",
+    "pages/checklist/checklist"
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#C0392B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/transfer/transfer",
+        "text": "转专业",
+        "iconPath": "images/tabbar/transfer.png",
+        "selectedIconPath": "images/tabbar/transfer-active.png"
+      },
+      {
+        "pagePath": "pages/grad-policy/grad-policy",
+        "text": "保研",
+        "iconPath": "images/tabbar/grad.png",
+        "selectedIconPath": "images/tabbar/grad-active.png"
+      },
+      {
+        "pagePath": "pages/campus/campus",
+        "text": "校园",
+        "iconPath": "images/tabbar/campus.png",
+        "selectedIconPath": "images/tabbar/campus-active.png"
+      },
+      {
+        "pagePath": "pages/checklist/checklist",
+        "text": "开学必备",
+        "iconPath": "images/tabbar/checklist.png",
+        "selectedIconPath": "images/tabbar/checklist-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#C0392B",
+    "navigationBarTitleText": "爱在成大",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FDF6E3",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

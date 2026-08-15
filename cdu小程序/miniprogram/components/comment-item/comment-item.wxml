@@ -1,0 +1,13 @@
+<!--components/comment-item/comment-item.wxml — 评论项 -->
+<view class="comment-item">
+  <view class="comment-avatar" style="background: {{avatarColor}}">
+    <text class="avatar-text">{{avatarLetter}}</text>
+  </view>
+  <view class="comment-body">
+    <view class="comment-header">
+      <text class="comment-author">{{authorName}}</text>
+      <text class="comment-time">{{timeText}}</text>
+    </view>
+    <text class="comment-content">{{comment.content}}</text>
+  </view>
+</view>

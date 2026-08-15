@@ -1,0 +1,83 @@
+<!--pages/transfer/transfer.wxml — 转专业 -->
+<view class="page-container">
+
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-decor"></view>
+    <text class="header-title">转专业指南</text>
+    <text class="header-subtitle">MAJOR TRANSFER GUIDE</text>
+    <view class="divider-cdu"></view>
+  </view>
+
+  <disclaimer type="banner" source="学校教务处" />
+
+  <!-- 截止日期提示 -->
+  <view class="alert alert-warning">
+    <view class="alert-icon-area">
+      <view class="alert-icon-clock"></view>
+    </view>
+    <view class="alert-content">
+      <text class="alert-title">截止日期</text>
+      <text class="alert-text">{{data.deadline}}</text>
+      <text class="alert-note">{{data.notice}}</text>
+    </view>
+  </view>
+
+  <!-- 申请条件 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">01</view>
+      <text class="section-title-text">申请条件</text>
+    </view>
+    <view class="condition-list">
+      <view class="condition-card" wx:for="{{data.conditions}}" wx:key="title">
+        <view class="condition-dot"></view>
+        <view class="condition-content">
+          <text class="condition-title">{{item.title}}</text>
+          <text class="condition-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 流程步骤 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">02</view>
+      <text class="section-title-text">流程步骤</text>
+    </view>
+    <view class="steps-container">
+      <view class="step-item" wx:for="{{data.steps}}" wx:key="step">
+        <view class="step-left">
+          <view class="step-circle">{{item.step}}</view>
+          <view class="step-line" wx:if="{{index < data.steps.length - 1}}"></view>
+        </view>
+        <view class="step-right">
+          <text class="step-title">{{item.title}}</text>
+          <text class="step-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 政策说明 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">03</view>
+      <text class="section-title-text">相关政策</text>
+    </view>
+    <view class="policy-list">
+      <view class="policy-card" wx:for="{{data.policies}}" wx:key="title">
+        <view class="policy-tag-area">
+          <view class="policy-tag-icon"></view>
+        </view>
+        <view class="policy-content">
+          <text class="policy-title">{{item.title}}</text>
+          <text class="policy-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-spacer"></view>
+</view>

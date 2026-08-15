@@ -1,0 +1,171 @@
+<!--pages/index/index.wxml — 首页 -->
+<view class="home-page">
+
+  <!-- 顶部 Hero 区域：Logo + CDU + 建筑剪影 -->
+  <view class="hero-section">
+    <!-- 背景渐变层 -->
+    <view class="hero-bg"></view>
+
+    <!-- 装饰几何元素 -->
+    <view class="hero-decor-1"></view>
+    <view class="hero-decor-2"></view>
+
+    <!-- Logo 区域 -->
+    <view class="logo-area">
+      <view class="logo-circle">
+        <view class="logo-inner">
+          <text class="logo-text">CDU</text>
+        </view>
+      </view>
+      <view class="school-name">
+        <text class="school-name-cn">爱在成大</text>
+        <text class="school-name-en">CHENGDU UNIVERSITY</text>
+        <text class="school-name-tag">学生个人整理 · 非官方</text>
+      </view>
+    </view>
+
+    <!-- 标志性建筑剪影 -->
+    <view class="building-silhouette">
+      <!-- 教学楼 -->
+      <view class="bldg bldg-left">
+        <view class="bldg-roof"></view>
+        <view class="bldg-body">
+          <view class="window-row"></view>
+          <view class="window-row"></view>
+          <view class="window-row"></view>
+        </view>
+      </view>
+      <!-- 中央钟楼 -->
+      <view class="bldg bldg-center">
+        <view class="bldg-tower">
+          <view class="tower-top"></view>
+          <view class="tower-body">
+            <view class="clock-face"></view>
+          </view>
+          <view class="tower-base"></view>
+        </view>
+      </view>
+      <!-- 图书馆 -->
+      <view class="bldg bldg-right">
+        <view class="bldg-roof-r"></view>
+        <view class="bldg-body-r">
+          <view class="window-row-r"></view>
+          <view class="window-row-r"></view>
+          <view class="window-row-r"></view>
+        </view>
+      </view>
+      <!-- 地面 -->
+      <view class="ground-line"></view>
+    </view>
+  </view>
+
+  <!-- 导航卡片区域 -->
+  <view class="nav-section">
+    <view class="section-header">
+      <view class="divider-cdu"></view>
+      <text class="section-title">校园服务</text>
+      <text class="section-subtitle">CAMPUS SERVICES</text>
+    </view>
+
+    <!-- 卡片网格 — 杂志式不对称排列 -->
+    <view class="nav-grid">
+      <!-- 转专业 -->
+      <view class="nav-card nav-card-large" hover-class="card-hover" bindtap="goTransfer">
+        <view class="card-icon-area icon-transfer">
+          <view class="icon-book">
+            <view class="book-cover"></view>
+            <view class="book-pages"></view>
+          </view>
+        </view>
+        <view class="card-text-area">
+          <text class="card-title">转专业</text>
+          <text class="card-desc">申请条件 / 流程步骤 / 截止日期</text>
+        </view>
+        <view class="card-arrow"></view>
+      </view>
+
+      <!-- 保研政策 -->
+      <view class="nav-card nav-card-large" hover-class="card-hover" bindtap="goGradPolicy">
+        <view class="card-icon-area icon-grad">
+          <view class="icon-grad-cap">
+            <view class="cap-top"></view>
+            <view class="cap-bottom"></view>
+            <view class="cap-tassel"></view>
+          </view>
+        </view>
+        <view class="card-text-area">
+          <text class="card-title">保研政策</text>
+          <text class="card-desc">资格要求 / 评选标准 / 历年数据</text>
+        </view>
+        <view class="card-arrow"></view>
+      </view>
+
+      <!-- 校园环境（论坛隐藏时升为通栏，避免右侧留白） -->
+      <view class="nav-card {{showForumCard ? 'nav-card-small' : 'nav-card-large'}}" hover-class="card-hover" bindtap="goCampus">
+        <view class="card-icon-area icon-campus">
+          <view class="icon-campus-bldg">
+            <view class="cb-roof"></view>
+            <view class="cb-body">
+              <view class="cb-window"></view>
+              <view class="cb-window"></view>
+            </view>
+          </view>
+        </view>
+        <view class="card-text-area">
+          <text class="card-title">校园环境</text>
+          <text class="card-desc">教学楼 / 图书馆 / 宿舍{{showForumCard ? '' : ' / 食堂'}}</text>
+        </view>
+        <view class="card-arrow" wx:if="{{!showForumCard}}"></view>
+      </view>
+
+      <!-- 校园论坛（FORUM_MODE = 'off' 时整卡隐藏） -->
+      <view class="nav-card nav-card-small" wx:if="{{showForumCard}}" hover-class="card-hover" bindtap="goForum">
+        <view class="coming-badge" wx:if="{{forumComing}}">即将开放</view>
+        <view class="card-icon-area icon-forum">
+          <view class="icon-chat">
+            <view class="chat-bubble">
+              <view class="chat-dots">
+                <view class="dot"></view>
+                <view class="dot"></view>
+                <view class="dot"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="card-text-area">
+          <text class="card-title">校园论坛</text>
+          <text class="card-desc">{{forumComing ? '功能预告 / 敬请关注' : '发帖 / 浏览 / 互动'}}</text>
+        </view>
+      </view>
+
+      <!-- 开学必备（通栏渐变卡） -->
+      <view class="nav-card nav-card-wide" hover-class="card-hover" bindtap="goChecklist">
+        <view class="card-icon-area icon-checklist">
+          <view class="icon-clipboard">
+            <view class="clip-board"></view>
+            <view class="clip-clip"></view>
+            <view class="clip-lines">
+              <view class="clip-line"></view>
+              <view class="clip-line"></view>
+              <view class="clip-line"></view>
+            </view>
+          </view>
+        </view>
+        <view class="card-text-area">
+          <text class="card-title">开学必备</text>
+          <text class="card-desc">物品清单 / 报到流程 / 注意事项</text>
+        </view>
+        <view class="card-arrow"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="footer-section">
+    <view class="footer-decor"></view>
+    <text class="footer-text">自强不息 · 厚德载物</text>
+  </view>
+
+  <!-- 合规声明 -->
+  <disclaimer type="footer" />
+</view>

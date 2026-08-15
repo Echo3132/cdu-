@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "发帖",
+  "usingComponents": {
+    "image-uploader": "/components/image-uploader/image-uploader"
+  }
+}

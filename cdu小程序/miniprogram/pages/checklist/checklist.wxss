@@ -1,0 +1,268 @@
+/* pages/checklist/checklist.wxss */
+
+.page-container {
+  padding: 0 32rpx;
+  min-height: 100vh;
+  background: var(--cdu-cream);
+}
+
+.page-header {
+  padding: 40rpx 0 32rpx;
+  position: relative;
+}
+
+.header-decor {
+  position: absolute;
+  top: 20rpx;
+  right: 0;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(230, 126, 34, 0.08);
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: var(--cdu-brown);
+  letter-spacing: 4rpx;
+  display: block;
+}
+
+.header-subtitle {
+  font-size: 18rpx;
+  color: var(--cdu-gray);
+  letter-spacing: 3rpx;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.section {
+  margin-bottom: 48rpx;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 24rpx;
+}
+
+.section-num {
+  font-size: 48rpx;
+  font-weight: 900;
+  color: rgba(230, 126, 34, 0.2);
+  margin-right: 16rpx;
+}
+
+.section-title-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--cdu-brown);
+  letter-spacing: 2rpx;
+}
+
+/* 物品清单 */
+.checklist-area {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.checklist-category {
+  background: var(--cdu-white);
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: var(--shadow-card);
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.cat-icon {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 12rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.cat-icon-card {
+  background: linear-gradient(135deg, var(--cdu-red), var(--cdu-orange));
+}
+
+.cat-icon-bag {
+  background: linear-gradient(135deg, var(--cdu-orange), var(--cdu-gold));
+}
+
+.cat-icon-book {
+  background: linear-gradient(135deg, var(--cdu-gold), #B8860B);
+}
+
+.cat-icon-device {
+  background: linear-gradient(135deg, var(--cdu-brown), var(--cdu-brown-light));
+}
+
+.cat-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--cdu-brown);
+  flex: 1;
+}
+
+.cat-count {
+  font-size: 24rpx;
+  color: var(--cdu-gray);
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+}
+
+.check-box {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid var(--cdu-gray-border);
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.checked {
+  background: var(--cdu-red);
+  border-color: var(--cdu-red);
+}
+
+.check-mark {
+  width: 12rpx;
+  height: 7rpx;
+  border-left: 4rpx solid var(--cdu-white);
+  border-bottom: 4rpx solid var(--cdu-white);
+  transform: rotate(-45deg);
+  margin-top: -4rpx;
+}
+
+.check-text {
+  font-size: 26rpx;
+  color: var(--cdu-brown);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.checked-text {
+  color: var(--cdu-gray);
+  text-decoration: line-through;
+}
+
+/* 步骤 */
+.steps-container {
+  background: var(--cdu-white);
+  border-radius: 24rpx;
+  padding: 32rpx 24rpx;
+  box-shadow: var(--shadow-card);
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.step-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 24rpx;
+}
+
+.step-circle {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--cdu-orange);
+  color: var(--cdu-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-line {
+  width: 3rpx;
+  flex: 1;
+  min-height: 48rpx;
+  background: var(--cdu-gray-border);
+  margin-top: 8rpx;
+}
+
+.step-right {
+  flex: 1;
+  padding-bottom: 32rpx;
+}
+
+.step-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--cdu-brown);
+  display: block;
+}
+
+.step-detail {
+  font-size: 26rpx;
+  color: var(--cdu-brown-light);
+  margin-top: 8rpx;
+  line-height: 1.6;
+  display: block;
+}
+
+/* 注意事项 */
+.tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.tip-card {
+  display: flex;
+  align-items: flex-start;
+  background: var(--cdu-white);
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  box-shadow: var(--shadow-card);
+  border-left: 6rpx solid var(--cdu-orange);
+}
+
+.tip-bullet {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--cdu-orange);
+  margin-top: 12rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: var(--cdu-brown-light);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.bottom-spacer {
+  height: 32rpx;
+}

@@ -1,0 +1,17 @@
+<!--components/disclaimer/disclaimer.wxml — 合规免责声明-->
+
+<!-- 政策页顶部：醒目警示条 -->
+<view class="dc-banner" wx:if="{{type === 'banner'}}">
+  <view class="dc-banner-mark">i</view>
+  <view class="dc-banner-body">
+    <text class="dc-banner-title">{{title}}</text>
+    <text class="dc-banner-text" wx:if="{{text}}">{{text}}</text>
+    <text class="dc-banner-text" wx:else>本页内容由学生个人整理，非学校官方发布。请以{{source}}最新公告为准，务必核实后再行办理。</text>
+  </view>
+</view>
+
+<!-- 页面底部：弱化声明 -->
+<view class="dc-footer" wx:if="{{type === 'footer'}}">
+  <view class="dc-footer-rule"></view>
+  <text class="dc-footer-text">本小程序为学生个人开发的校园信息整理工具，与成都大学官方无隶属关系，不代表学校立场。所有内容仅供参考，具体以学校官方渠道发布为准。</text>
+</view>

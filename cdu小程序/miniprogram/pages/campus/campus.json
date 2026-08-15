@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "校园风光",
+  "usingComponents": {
+    "disclaimer": "/components/disclaimer/disclaimer"
+  }
+}

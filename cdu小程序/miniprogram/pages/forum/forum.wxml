@@ -1,0 +1,149 @@
+<!--pages/forum/forum.wxml — 论坛（支持 preview / cloud 双模式）-->
+<view class="forum-page">
+
+  <!-- 页面头部 -->
+  <view class="forum-header">
+    <text class="forum-title">校园论坛</text>
+    <text class="forum-subtitle">CAMPUS FORUM</text>
+  </view>
+
+  <!-- ===================== 预告模式 ===================== -->
+  <block wx:if="{{forumMode !== 'cloud'}}">
+    <view class="preview-wrap">
+
+      <!-- 对话气泡插画：跳动的三个点，隐喻内容正在酝酿 -->
+      <view class="preview-hero">
+        <view class="hero-glow"></view>
+        <view class="bubble bubble-back"></view>
+        <view class="bubble bubble-main">
+          <view class="typing">
+            <view class="dot dot-1"></view>
+            <view class="dot dot-2"></view>
+            <view class="dot dot-3"></view>
+          </view>
+          <view class="bubble-tail"></view>
+        </view>
+        <view class="spark spark-a"></view>
+        <view class="spark spark-b"></view>
+        <view class="spark spark-c"></view>
+      </view>
+
+      <!-- 标题区 -->
+      <view class="preview-head">
+        <text class="preview-badge">COMING SOON</text>
+        <text class="preview-title">论坛正在筹备中</text>
+        <text class="preview-desc">我们正在为成大同学搭建一个自由交流的空间。上线后你可以在这里分享经验、发起讨论、寻求帮助。</text>
+      </view>
+
+      <!-- 进度条 -->
+      <view class="progress-block">
+        <view class="progress-meta">
+          <text class="progress-label">开发进度</text>
+          <text class="progress-value">界面已就绪</text>
+        </view>
+        <view class="progress-track">
+          <view class="progress-fill"></view>
+        </view>
+        <view class="progress-steps">
+          <text class="pstep pstep-done">功能设计</text>
+          <text class="pstep pstep-done">界面开发</text>
+          <text class="pstep">服务部署</text>
+          <text class="pstep">正式上线</text>
+        </view>
+      </view>
+
+      <!-- 功能预告 -->
+      <view class="feature-section">
+        <view class="section-head">
+          <view class="section-rule"></view>
+          <text class="section-title">上线后可以做什么</text>
+        </view>
+        <view class="feature-list">
+          <view class="feature-item" wx:for="{{previewFeatures}}" wx:key="title">
+            <view class="feature-icon">{{item.icon}}</view>
+            <view class="feature-body">
+              <text class="feature-name">{{item.title}}</text>
+              <text class="feature-desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 引导去其他板块 -->
+      <view class="cta-block">
+        <text class="cta-label">不妨先逛逛这些</text>
+        <view class="cta-row">
+          <view class="cta-btn" bindtap="goCampus">
+            <text class="cta-btn-text">校园环境</text>
+            <text class="cta-btn-arrow">→</text>
+          </view>
+          <view class="cta-btn cta-btn-ghost" bindtap="goChecklist">
+            <text class="cta-btn-text">开学必备</text>
+            <text class="cta-btn-arrow">→</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+  </block>
+
+  <!-- ===================== 云端论坛模式 ===================== -->
+  <block wx:else>
+
+    <!-- 分类标签栏 -->
+    <scroll-view class="category-bar" scroll-x="true" enhanced="true" show-scrollbar="false">
+      <view class="cat-item {{activeCategory === item.key ? 'cat-active' : ''}}"
+            wx:for="{{categories}}" wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="onCategoryChange">
+        <text>{{item.label}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 帖子列表 -->
+    <view class="post-list" wx:if="{{posts.length > 0}}">
+      <post-card wx:for="{{posts}}" wx:key="_id"
+                 post="{{item}}"
+                 bind:tap="goPostDetail"></post-card>
+    </view>
+
+    <!-- 云环境异常提示 -->
+    <view class="cloud-error" wx:if="{{cloudError}}">
+      <view class="cloud-error-icon">!</view>
+      <text class="cloud-error-text">{{cloudError}}</text>
+      <view class="cloud-error-btn" bindtap="onRetry">重新加载</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && !cloudError && posts.length === 0}}">
+      <view class="empty-icon">
+        <view class="empty-bubble"></view>
+      </view>
+      <text class="empty-state-text">还没有帖子，快来发第一帖吧</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-dots" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 加载完毕 -->
+    <view class="load-end" wx:if="{{!loading && !hasMore && posts.length > 0}}">
+      <view class="load-end-line"></view>
+      <text class="load-end-text">没有更多了</text>
+      <view class="load-end-line"></view>
+    </view>
+
+    <!-- 悬浮发帖按钮 -->
+    <view class="fab-btn" bindtap="onCreatePost">
+      <view class="fab-icon">
+        <view class="fab-h"></view>
+        <view class="fab-v"></view>
+      </view>
+      <text class="fab-text">发帖</text>
+    </view>
+
+  </block>
+
+  <view class="bottom-spacer"></view>
+</view>

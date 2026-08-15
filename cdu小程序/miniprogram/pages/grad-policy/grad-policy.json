@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "保研政策",
+  "usingComponents": {
+    "disclaimer": "/components/disclaimer/disclaimer"
+  }
+}

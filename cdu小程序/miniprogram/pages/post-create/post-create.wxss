@@ -1,0 +1,104 @@
+/* pages/post-create/post-create.wxss */
+
+.create-page {
+  min-height: 100vh;
+  background: var(--cdu-cream);
+  padding: 24rpx 32rpx;
+}
+
+.form-section {
+  background: var(--cdu-white);
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-card);
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.label-text {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--cdu-brown);
+}
+
+.label-hint {
+  font-size: 22rpx;
+  color: var(--cdu-gray);
+}
+
+.char-count {
+  font-size: 24rpx;
+  color: var(--cdu-gray);
+}
+
+.form-input {
+  font-size: 30rpx;
+  color: var(--cdu-brown);
+  padding: 12rpx 0;
+  border-bottom: 2rpx solid var(--cdu-gray-border);
+}
+
+.placeholder-style {
+  color: var(--cdu-gray);
+}
+
+.form-textarea {
+  font-size: 28rpx;
+  color: var(--cdu-brown);
+  line-height: 1.6;
+  min-height: 200rpx;
+  width: 100%;
+}
+
+/* 分类选择 */
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.cat-option {
+  padding: 14rpx 32rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--cdu-brown-light);
+  background: var(--cdu-gray-light);
+  border: 2rpx solid var(--cdu-gray-border);
+  transition: all 0.2s ease;
+}
+
+.cat-selected {
+  background: var(--cdu-red);
+  color: var(--cdu-white);
+  border-color: var(--cdu-red);
+}
+
+/* 提交按钮 */
+.submit-area {
+  padding: 24rpx 0;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  border-radius: 48rpx;
+}
+
+.btn-disabled {
+  opacity: 0.5;
+}
+
+.bottom-spacer {
+  height: 48rpx;
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "爱在成大",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "disclaimer": "/components/disclaimer/disclaimer"
+  }
+}

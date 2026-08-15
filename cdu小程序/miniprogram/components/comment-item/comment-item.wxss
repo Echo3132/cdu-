@@ -1,0 +1,55 @@
+/* components/comment-item/comment-item.wxss */
+
+.comment-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--cdu-gray-border);
+}
+
+.comment-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.avatar-text {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--cdu-white);
+}
+
+.comment-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.comment-author {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--cdu-brown);
+}
+
+.comment-time {
+  font-size: 22rpx;
+  color: var(--cdu-gray);
+}
+
+.comment-content {
+  font-size: 28rpx;
+  color: var(--cdu-brown-light);
+  line-height: 1.6;
+}

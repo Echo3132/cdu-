@@ -1,0 +1,59 @@
+<!--pages/campus/campus.wxml — 校园环境 -->
+<view class="page-container">
+
+  <view class="page-header">
+    <view class="header-decor"></view>
+    <text class="header-title">校园风光</text>
+    <text class="header-subtitle">CAMPUS SCENERY</text>
+    <view class="divider-cdu"></view>
+  </view>
+
+  <disclaimer type="banner" title="示意图说明" text="本页建筑图形为设计示意，非校园实景照片。区域介绍由学生个人整理，实际以校内指示及学校官方介绍为准。" />
+
+  <!-- 分类标签栏 -->
+  <scroll-view class="category-bar" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="cat-item {{activeCategory === item.key ? 'cat-active' : ''}}"
+          wx:for="{{categories}}" wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="switchCategory">
+      <text>{{item.label}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 图片网格 -->
+  <view class="scene-grid">
+    <view class="scene-card" wx:for="{{currentScenes}}" wx:key="name"
+          bindtap="previewScene" data-index="{{index}}">
+      <!-- CSS 生成的建筑场景 -->
+      <view class="scene-visual {{item.shape}}" style="background: {{item.gradient}}">
+        <view class="scene-overlay">
+          <view class="scene-building">
+            <view class="sb-roof"></view>
+            <view class="sb-body">
+              <view class="sb-win-row">
+                <view class="sb-win"></view>
+                <view class="sb-win"></view>
+                <view class="sb-win"></view>
+              </view>
+              <view class="sb-win-row">
+                <view class="sb-win"></view>
+                <view class="sb-win"></view>
+                <view class="sb-win"></view>
+              </view>
+            </view>
+          </view>
+          <view class="scene-ground"></view>
+        </view>
+        <view class="scene-label">
+          <text class="sl-text">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="scene-info">
+        <text class="scene-name">{{item.name}}</text>
+        <text class="scene-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-spacer"></view>
+</view>

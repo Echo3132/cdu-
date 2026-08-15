@@ -1,0 +1,75 @@
+<!--pages/checklist/checklist.wxml — 开学必备 -->
+<view class="page-container">
+
+  <view class="page-header">
+    <view class="header-decor"></view>
+    <text class="header-title">开学必备</text>
+    <text class="header-subtitle">BACK TO SCHOOL ESSENTIALS</text>
+    <view class="divider-cdu"></view>
+  </view>
+
+  <disclaimer type="banner" title="清单仅供参考" text="本清单由学生个人整理，非学校官方要求。报到材料与流程请以录取通知书内附说明及学校迎新公告为准。" />
+
+  <!-- 物品清单 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">01</view>
+      <text class="section-title-text">物品清单</text>
+    </view>
+    <view class="checklist-area">
+      <view class="checklist-category" wx:for="{{checklistData.checklist}}" wx:key="category">
+        <view class="category-header">
+          <view class="cat-icon cat-icon-{{item.icon}}"></view>
+          <text class="cat-title">{{item.category}}</text>
+          <text class="cat-count">{{item.items.length}} 项</text>
+        </view>
+        <view class="item-list">
+          <view class="check-item" wx:for="{{item.items}}" wx:for-item="subItem" wx:key="*this">
+            <view class="check-box {{checkedItems[item.category + '-' + subItem] ? 'checked' : ''}}"
+                  data-key="{{item.category + '-' + subItem}}"
+                  bindtap="toggleCheck">
+              <view class="check-mark" wx:if="{{checkedItems[item.category + '-' + subItem]}}"></view>
+            </view>
+            <text class="check-text {{checkedItems[item.category + '-' + subItem] ? 'checked-text' : ''}}">{{subItem}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 报到流程 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">02</view>
+      <text class="section-title-text">报到流程</text>
+    </view>
+    <view class="steps-container">
+      <view class="step-item" wx:for="{{checklistData.registration}}" wx:key="step">
+        <view class="step-left">
+          <view class="step-circle">{{item.step}}</view>
+          <view class="step-line" wx:if="{{index < checklistData.registration.length - 1}}"></view>
+        </view>
+        <view class="step-right">
+          <text class="step-title">{{item.title}}</text>
+          <text class="step-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 注意事项 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">03</view>
+      <text class="section-title-text">注意事项</text>
+    </view>
+    <view class="tips-list">
+      <view class="tip-card" wx:for="{{checklistData.tips}}" wx:key="*this">
+        <view class="tip-bullet"></view>
+        <text class="tip-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-spacer"></view>
+</view>

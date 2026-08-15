@@ -1,0 +1,95 @@
+<!--pages/grad-policy/grad-policy.wxml — 保研政策 -->
+<view class="page-container">
+
+  <view class="page-header">
+    <view class="header-decor"></view>
+    <text class="header-title">保研政策</text>
+    <text class="header-subtitle">GRADUATE RECOMMENDATION</text>
+    <view class="divider-cdu"></view>
+    <text class="header-overview">{{data.overview}}</text>
+  </view>
+
+  <disclaimer type="banner" source="学校教务处及研究生管理部门" />
+
+  <!-- 资格要求 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">01</view>
+      <text class="section-title-text">资格要求</text>
+    </view>
+    <view class="condition-list">
+      <view class="condition-card" wx:for="{{data.conditions}}" wx:key="title">
+        <view class="condition-icon-check"></view>
+        <view class="condition-content">
+          <text class="condition-title">{{item.title}}</text>
+          <text class="condition-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评选标准 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">02</view>
+      <text class="section-title-text">评选标准</text>
+    </view>
+    <view class="criteria-table">
+      <view class="criteria-header">
+        <text class="ch-item">评价项</text>
+        <text class="ch-weight">权重</text>
+      </view>
+      <view class="criteria-row" wx:for="{{data.criteria}}" wx:key="item">
+        <view class="cr-left">
+          <text class="cr-item">{{item.item}}</text>
+          <text class="cr-detail">{{item.detail}}</text>
+        </view>
+        <view class="cr-weight-area">
+          <text class="cr-weight">{{item.weight}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 申请流程 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">03</view>
+      <text class="section-title-text">申请流程</text>
+    </view>
+    <view class="steps-container">
+      <view class="step-item" wx:for="{{data.steps}}" wx:key="step">
+        <view class="step-left">
+          <view class="step-circle">{{item.step}}</view>
+          <view class="step-line" wx:if="{{index < data.steps.length - 1}}"></view>
+        </view>
+        <view class="step-right">
+          <text class="step-title">{{item.title}}</text>
+          <text class="step-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历年数据 -->
+  <view class="section">
+    <view class="section-header-row">
+      <view class="section-num">04</view>
+      <text class="section-title-text">历年数据参考</text>
+    </view>
+    <view class="history-list">
+      <view class="history-card" wx:for="{{data.history}}" wx:key="year">
+        <view class="history-year-area">
+          <text class="history-year">{{item.year}}</text>
+          <text class="history-rate">{{item.rate}}</text>
+        </view>
+        <view class="history-detail">
+          <text class="history-count">{{item.count}}</text>
+          <text class="history-note">{{item.note}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-spacer"></view>
+</view>
